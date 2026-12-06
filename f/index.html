@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>GramGrid</title>
+<!--
+  Facebook redirect for GramGrid
+  ------------------------------
+  Link format:  https://gramgrid.net/f/?c=p-wg
+  Forwards to the game with these Google Analytics tags:
+    utm_source   = facebook                  (always)
+    utm_medium   = social                    (always)
+    utm_campaign = personal / brand          (first part of the code: p / b)
+    utm_content  = the group                 (second part of the code)
+  Unknown codes still forward, tagged utm_campaign=unknown and
+  utm_content=<the code>, so mistakes show up in Google Analytics.
+  To add a group: add a line to GROUPS below, then commit and push.
+  No Google Analytics tag on this page, so visits are counted once (on the game page).
+-->
+<script>
+  var ACCOUNTS = {
+    p: 'personal',
+    b: 'brand'
+  };
+  var GROUPS = {
+    wg:  'word-games',
+    wgf: 'word-games-play-on-facebook',
+    woq: 'wordle-octordle-quordle',
+    wph: 'word-puzzle-hub',
+    epc: 'everyday-puzzles-community'
+  };
+
+  var code = (new URLSearchParams(location.search).get('c') || '').trim().toLowerCase();
+  var parts = code.split('-');
+  var campaign = ACCOUNTS[parts[0]];
+  var content = GROUPS[parts[1]];
+  if (parts.length !== 2 || !campaign || !content) {
+    campaign = 'unknown';
+    content = code || 'none';
+  }
+
+  var tags = new URLSearchParams({
+    utm_source: 'facebook',
+    utm_medium: 'social',
+    utm_campaign: campaign,
+    utm_content: content
+  });
+  location.replace('/?' + tags.toString());
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=/"></noscript>
+</head>
+<body>
+<p><a href="/">Go to GramGrid</a></p>
+</body>
+</html>
